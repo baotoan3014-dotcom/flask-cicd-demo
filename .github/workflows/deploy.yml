@@ -1,0 +1,27 @@
+name: CI/CD Deploy Main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies and verify syntax
+        run: |
+          pip install -r requirements.txt
+          python -m py_compile app.py
+
+      # Bước Deploy sang hosting của bạn:
+      # - Nếu deploy SSH/VPS: dùng action deploy SSH + Secrets (HOST, USERNAME, SSH_KEY)
+      # - Nếu deploy Render/Railway: gọi Deploy Hook URL bằng curl
